@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Records</title>
+
+  <%- include('cdn.ejs') %>
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #141e30, #243b55);
+      color: #fff;
+      font-family: "Poppins", sans-serif;
+      min-height: 100vh;
+    }
+
+    .table-container {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+      padding: 30px;
+      margin: 60px auto;
+      max-width: 1200px;
+    }
+
+    h2 {
+      text-align: center;
+      font-weight: 600;
+      margin-bottom: 30px;
+      color: #ffce3a;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+
+    thead {
+      background-color: #ffce3a;
+      color: #222;
+    }
+
+    th, td {
+      vertical-align: middle;
+      text-align: center;
+      padding: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    tbody tr {
+      background: rgba(255, 255, 255, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: scale(1.01);
+    }
+
+    /* Back Button */
+    .btn-back {
+      background-color: #ffce3a;
+      color: #222;
+      border: none;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 8px;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+
+    .btn-back:hover {
+      background-color: #ffd84d;
+      transform: translateY(-2px);
+    }
+
+    /* Action Buttons */
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      outline: none;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .btn-edit {
+      background-color: #ffce3a;
+      color: #222;
+    }
+
+    .btn-edit:hover {
+      background-color: #ffd84d;
+      transform: translateY(-2px);
+    }
+
+    .btn-delete {
+      background-color: #dc3545;
+      color: white;
+    }
+
+    .btn-delete:hover {
+      background-color: #e74c3c;
+      transform: translateY(-2px);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .table-container {
+        padding: 20px;
+      }
+      table {
+        font-size: 0.9rem;
+      }
+      .action-btn {
+        padding: 6px 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="table-container">
+      <h2>🎓 Registered Students</h2>
+
+      <% if (data.length === 0) { %>
+        <div class="text-center text-warning fw-semibold fs-5">
+          No student records found 
+        </div>
+      <% } else { %>
+        <div class="table-responsive">
+          <table class="table table-borderless align-middle">
+            <thead>
+              <tr>
+                <th>Sr.No</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Contact</th>
+                <th>Course</th>
+                <th>Batch Code</th>
+                <th>Joining Date</th>
+                <th>Remarks</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% data.forEach((student, index) => { %>
+                <tr>
+                  <td><%= index + 1 %></td>
+                  <td><%= student.name %></td>
+                  <td><%= student.email %></td>
+                  <td><%= student.contactnumber %></td>
+                  <td><%= student.course %></td>
+                  <td><%= student.batchCode %></td>
+                  <td><%= student.joiningDate %></td>
+                  <td><%= student.remark %></td>
+                  <td>
+                    <div class="d-flex justify-content-center gap-2">
+                      <a href="/edit/<%= student._id %>" class="action-btn btn-edit">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                      </a>
+                      <a href="/delete/<%= student._id %>" class="action-btn btn-delete"
+                        onclick="return confirm('Are you sure you want to delete this record?')">
+                        <i class="fa-solid fa-trash"></i>
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+
+      <div class="text-center mt-4">
+        <a href="/" class="btn-back">← Back to Registration</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
